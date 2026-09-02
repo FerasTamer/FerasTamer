@@ -12,7 +12,7 @@ Mechatronics Engineer turned AI Automation specialist. I design and deploy intel
 
 - 🤖 Building multi-step AI agents with self-review mechanisms
 - ⚙️ Automating business processes via n8n, WhatsApp API & REST integrations
-- 🖥️ Developing production-grade desktop apps with PySide6 & SQLite
+- 🖥️ Developing production-grade desktop apps with C# and Python (PySide6 & SQLite) 
 - 📚 Continuously learning: agentic AI, context engineering, prompt engineering
 
 ---
