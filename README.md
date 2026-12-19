@@ -14,8 +14,9 @@ hardware, built and documented in Python.
 
 - **B.Sc. in Mechatronics Engineering** (2024), Tishreen University, Lattakia.
 - Interested in **mobile robotics and autonomous systems**, especially navigation and motion control.
-- Experience with **robot simulation and trajectory planning**: a 3-DOF arm with analytical inverse
-  kinematics and quintic trajectories, and a differential-drive robot following A\* paths.
+- Experience with **robot simulation, trajectory planning and motion control**: a 3-DOF arm with
+  analytical inverse kinematics and quintic trajectories, and a differential-drive robot that tracks A\*
+  paths with Pure Pursuit, Stanley and a Lyapunov-based controller.
 - Experience **integrating computer vision with embedded systems**: my graduation project combined YOLOv8
   traffic-sign recognition with Arduino/ESP8266 control of a line-following robot.
 - Currently working professionally in **AI automation** with Python-based systems.
@@ -33,6 +34,23 @@ hardware, built and documented in Python.
 ---
 
 ## Featured Robotics Projects
+
+### [Mobile Robot Pathfinding Simulator & Path-Tracking Control](https://github.com/FerasTamer/mobile-robot-pathfinding-simulator)
+
+A differential-drive robot that plans with A\* and then tracks the smoothed path. Three tracking
+controllers are compared in a reproducible benchmark.
+
+- **A\*** planning on an occupancy grid; the path is smoothed into an arc-length reference with
+  curvature and signed cross-track error.
+- **Three tracking controllers**: Pure Pursuit, Stanley (adapted to a unicycle), and the
+  **Lyapunov-based Kanayama controller**, with its stability proof derived in the README and
+  checked numerically.
+- **Benchmark** over speed, initial offset, motor lag and localisation noise. On the A\* path at
+  0.4 m/s, the Lyapunov controller tracks with 0.6 mm RMS error against 22 mm for Pure Pursuit. The
+  benchmark also shows where each controller breaks down (wheel saturation, noise amplification).
+- **Interactive Pygame GUI** with live controller switching; 146 tests, 98% core coverage.
+
+`Python` `Matplotlib` `Pygame` `pytest`
 
 ### [Autonomous Line-Following and Traffic-Aware Robot](https://github.com/FerasTamer/autonomous-line-following-traffic-aware-robot)
 
@@ -56,18 +74,6 @@ Simulation of a three-degree-of-freedom revolute (RRR) manipulator.
 - **3D visualization** and animation with multiple views.
 
 `Python` `NumPy` `Matplotlib`
-
-### [Mobile Robot Pathfinding Simulator](https://github.com/FerasTamer/mobile-robot-pathfinding-simulator)
-
-Interactive simulator of a differential-drive robot navigating a user-drawn grid.
-
-- **A\*** path planning with clear handling of unreachable goals.
-- **Differential-drive kinematics**: wheel speeds from `(v, ω)` with the wheelbase `L`, pose integrated
-  from the wheel speeds.
-- **Waypoint navigation** with a proportional heading controller and fixed time-step simulation.
-- **Interactive obstacle placement**; unit-tested core.
-
-`Python` `Pygame` `pytest`
 
 ### [Mobile Robot Navigation Simulation](https://github.com/FerasTamer/Mobile-Robot-Navigation-Simulation)
 
@@ -97,6 +103,7 @@ A **CLIPS-based expert system prototype** with a Tkinter GUI that gives rule-bas
 |---|---|
 | **Programming** | Python, C/C++, MATLAB |
 | **Robotics & Simulation** | Robot kinematics, inverse kinematics, differential drive, trajectory planning, pathfinding, PyBullet, URDF |
+| **Control** | Path tracking (Pure Pursuit, Stanley), Lyapunov-based nonlinear control, controller benchmarking |
 | **AI & Computer Vision** | PyTorch, YOLOv8, computer vision, deep learning |
 | **Embedded Systems** | Arduino, ESP8266, sensor integration |
 | **Tools** | Git, GitHub, Pygame, Tkinter, CLIPS |
