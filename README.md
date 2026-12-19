@@ -1,68 +1,123 @@
-# Hi, I'm Feras Tamer 👋
+# Feras Tamer
 
-**AI Automation Engineer · Agentic Workflow Developer · n8n Specialist**
+**Mechatronics Engineer | Robotics & Autonomous Systems | AI Automation Specialist**
 
-📍 Lattakia, Syria &nbsp;|&nbsp; 📧 ferasaymantamer@gmail.com &nbsp;|&nbsp; 🔗 [LinkedIn](https://linkedin.com/in/feras-tamer)
+Mechatronics engineer interested in how mobile robots perceive, plan and move. My projects cover robot
+kinematics, trajectory planning, path planning and the integration of computer vision with embedded
+hardware, built and documented in Python.
 
----
-
-## 🧠 About Me
-
-Mechatronics Engineer turned AI Automation specialist. I design and deploy intelligent automation systems — from n8n agentic workflows and LangGraph AI agents to production desktop applications — with a focus on sales, CRM, and business process automation.
-
-- 🤖 Building multi-step AI agents with self-review mechanisms
-- ⚙️ Automating business processes via n8n, WhatsApp API & REST integrations
-- 🖥️ Developing production-grade desktop apps with C# and Python (PySide6 & SQLite) 
-- 📚 Continuously learning: agentic AI, context engineering, prompt engineering
+📍 Lattakia, Syria · 📧 ferasaymantamer@gmail.com · [LinkedIn](https://linkedin.com/in/feras-tamer)
 
 ---
 
-## 🚀 Featured Projects
+## About Me
 
-### 🏪 Al-Shamel — Store Management System
-Fully offline desktop POS & inventory system for multi-type stores.
-- **Stack:** PySide6, SQLite, SQLAlchemy
-- Role-based access control, real-time stock alerts, printable reports
-- Packaged as standalone executable — no internet required
+- **B.Sc. in Mechatronics Engineering** (2024), Tishreen University, Lattakia.
+- Interested in **mobile robotics and autonomous systems**, especially navigation and motion control.
+- Experience with **robot simulation and trajectory planning**: a 3-DOF arm with analytical inverse
+  kinematics and quintic trajectories, and a differential-drive robot following A\* paths.
+- Experience **integrating computer vision with embedded systems**: my graduation project combined YOLOv8
+  traffic-sign recognition with Arduino/ESP8266 control of a line-following robot.
+- Currently working professionally in **AI automation** with Python-based systems.
 
-### 🤖 Cafeteria & PlayStation Intelligent Agent *(In Progress)*
-Agentic AI system managing orders, session tracking, and business analytics for a combined venue.
-- **Stack:** n8n, LangGraph, OpenAI API
-- Multi-domain agent: food ordering + gaming session management
-- Auto-generates business reports without manual input
+## Research Interests
 
-### 💬 AI-Powered Telegram Customer Support
-Training project: Telegram bot with AI-driven conversation flows.
-- **Stack:** Python, Telegram Bot API, OpenAI
-- Webhook-based message handling, prompt engineering, multi-step flows
+- Mobile Robotics
+- Autonomous Navigation
+- Robot Kinematics
+- Motion Planning
+- Trajectory Planning
+- Control Systems
+- Deep Reinforcement Learning for Robotics
 
 ---
 
-## 🛠️ Tech Stack
+## Featured Robotics Projects
 
-| Category | Tools |
+### [Autonomous Line-Following and Traffic-Aware Robot](https://github.com/FerasTamer/autonomous-line-following-traffic-aware-robot)
+
+*Graduation project.* A low-cost robot that follows a line and reacts to traffic signs.
+
+- **YOLOv8** traffic-sign recognition (traffic lights, stop and speed-limit signs) on a camera stream.
+- **Line following** with dual IR sensors and **obstacle detection** with an ultrasonic sensor.
+- Recognized signs are sent over **UDP** to an **ESP8266**, which relays them to an **Arduino** that
+  drives the motors and performs **traffic-aware speed adaptation** (stop, speed limits, traffic lights).
+- The repository contains the vision and communication code and the full graduation project report.
+
+`Python` `YOLOv8` `OpenCV` `Arduino` `ESP8266` `UDP`
+
+### [3-DOF RRR Robotic Arm Simulation with Trajectory Planning](https://github.com/FerasTamer/3DOF-RRR-Robotic-Arm-Simulation-with-Trajectory-Planning)
+
+Simulation of a three-degree-of-freedom revolute (RRR) manipulator.
+
+- **Analytical inverse kinematics** for the RRR configuration.
+- **Quintic polynomial** trajectory planning for smooth motion.
+- **Position, velocity, acceleration and jerk** profiles.
+- **3D visualization** and animation with multiple views.
+
+`Python` `NumPy` `Matplotlib`
+
+### [Mobile Robot Pathfinding Simulator](https://github.com/FerasTamer/mobile-robot-pathfinding-simulator)
+
+Interactive simulator of a differential-drive robot navigating a user-drawn grid.
+
+- **A\*** path planning with clear handling of unreachable goals.
+- **Differential-drive kinematics**: wheel speeds from `(v, ω)` with the wheelbase `L`, pose integrated
+  from the wheel speeds.
+- **Waypoint navigation** with a proportional heading controller and fixed time-step simulation.
+- **Interactive obstacle placement**; unit-tested core.
+
+`Python` `Pygame` `pytest`
+
+### [Mobile Robot Navigation Simulation](https://github.com/FerasTamer/Mobile-Robot-Navigation-Simulation)
+
+Grid-based visualization comparing classic search algorithms for robot navigation.
+
+- **A\***, **Dijkstra**, **BFS** and **DFS** on the same grid environment.
+- Real-time visualization of the robot following the computed path.
+
+`Python` `Pygame`
+
+---
+
+## Other Technical Projects
+
+### [Neural Network Training Expert Advisor](https://github.com/FerasTamer/neural-network-expert-advisor)
+
+A **CLIPS-based expert system prototype** with a Tkinter GUI that gives rule-based recommendations
+(overfitting, underfitting, learning rate, batch size) from training metrics entered by the user.
+
+`Python` `CLIPS` `clipspy` `Tkinter`
+
+---
+
+## Technical Skills
+
+| Area | Skills |
 |---|---|
-| **Automation** | n8n, REST API webhooks, Zapier-equivalent flows |
-| **AI / Agents** | LangChain, LangGraph, OpenAI API, Claude, Gemini |
-| **Backend** | Python, FastAPI |
-| **Desktop** | PySide6, Qt |
-| **Databases** | MySQL, PostgreSQL, SQLite |
-| **Integrations** | WhatsApp Business API, Telegram Bot API, Google Calendar API, Gmail API |
-| **Version Control** | Git, GitHub |
-| **Hardware** | Embedded Systems, PCB Design, IoT |
+| **Programming** | Python, C/C++, MATLAB |
+| **Robotics & Simulation** | Robot kinematics, inverse kinematics, differential drive, trajectory planning, pathfinding, PyBullet, URDF |
+| **AI & Computer Vision** | PyTorch, YOLOv8, computer vision, deep learning |
+| **Embedded Systems** | Arduino, ESP8266, sensor integration |
+| **Tools** | Git, GitHub, Pygame, Tkinter, CLIPS |
 
 ---
 
-## 🎓 Education
+## Professional Experience
 
-**B.Sc. Mechatronics Engineering** — Tishreen University, Lattakia
+**AI Automation Specialist — Awamer Al-Shabaka**
+Designing AI-driven automation and Python-based systems, and integrating them into business workflows.
 
 ---
 
-## 📬 Get in Touch
+## Education
 
-- 📧 ferasaymantamer@gmail.com
-- 📱 +963 942285008
-- 🔗 [linkedin.com/in/feras-tamer](https://linkedin.com/in/feras-tamer)
+**B.Sc. Mechatronics Engineering** — Tishreen University, Lattakia, 2024 · GPA 76.18%
 
-> *Remote-ready · Self-managed · Async-friendly*
+## Languages
+
+| Language | Level |
+|---|---|
+| Arabic | Native |
+| English | B1 |
+| Russian | Beginner |
