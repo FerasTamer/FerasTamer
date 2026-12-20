@@ -2,11 +2,12 @@
 
 **Mechatronics Engineer | Robotics & Autonomous Systems | AI Automation Specialist**
 
-Mechatronics engineer interested in how mobile robots perceive, plan and move. My projects cover robot
-kinematics, trajectory planning, path planning and the integration of computer vision with embedded
-hardware, built and documented in Python.
+Mechatronics engineer interested in how robots perceive, plan and move. My projects cover robot
+dynamics and adaptive control, state estimation, path planning and tracking, kinematics, and the
+integration of computer vision with embedded hardware. Each one is tested, benchmarked and documented
+with reproducible results.
 
-📍 Lattakia, Syria · 📧 ferasaymantamer@gmail.com · [LinkedIn](https://linkedin.com/in/feras-tamer)
+📍 Lattakia, Syria · 📧 ferasaymantamer@gmail.com · [LinkedIn](https://linkedin.com/in/feras-tamer-918457400)
 
 ---
 
@@ -14,9 +15,11 @@ hardware, built and documented in Python.
 
 - **B.Sc. in Mechatronics Engineering** (2024), Tishreen University, Lattakia.
 - Interested in **mobile robotics and autonomous systems**, especially navigation and motion control.
-- Experience with **robot simulation, trajectory planning and motion control**: a 3-DOF arm with
-  analytical inverse kinematics and quintic trajectories, and a differential-drive robot that tracks A\*
-  paths with Pure Pursuit, Stanley and a Lyapunov-based controller.
+- Experience with **robot dynamics and control**: Newton-Euler dynamics validated against PyBullet,
+  computed-torque and Slotine-Li adaptive control with online payload estimation.
+- Experience with **motion planning and tracking**: A\* with curvature-checked smoothing, and Pure
+  Pursuit, Stanley and Lyapunov-based tracking of a differential-drive robot; FK/IK, Jacobian and
+  quintic trajectories for a 3-DOF arm.
 - Experience with **state estimation and sensor fusion**: a self-calibrating EKF that fuses LiDAR and
   wheel odometry for a 3D-simulated robot, checked for statistical consistency (NEES).
 - Experience **integrating computer vision with embedded systems**: my graduation project combined YOLOv8
@@ -38,63 +41,79 @@ hardware, built and documented in Python.
 
 ## Featured Robotics Projects
 
+### [Robot Arm Dynamics and Adaptive Control](https://github.com/FerasTamer/robot-arm-dynamics-control)
+
+Rigid-body dynamics of a 3-DOF arm written from first principles, used inside four torque controllers
+that run in closed loop against a PyBullet simulation of the same arm.
+
+- **Recursive Newton-Euler dynamics**, mass matrix and Christoffel-consistent Coriolis matrix, validated
+  against PyBullet's own inverse dynamics to 1e-8 N·m.
+- **PD, PD + gravity, computed torque and Slotine-Li adaptive control**, compared at equal bandwidth.
+- **Unknown payload**: after the arm grasps 1.7 kg, computed torque settles at 32 mm tracking error;
+  the adaptive controller settles at 0.06 mm and estimates the mass as 1.698 kg.
+- **Honest limit**: with ±20 % link-mass error the adaptive controller still tracks 10-16x better, but
+  its payload estimate absorbs the error and stops being a mass measurement.
+- Profiling-driven 10x speed-up, PyBullet GUI demo, 37 tests.
+
+`Python` `NumPy` `PyBullet` `Matplotlib` `pytest`
+
 ### [3D Mobile Robot EKF Localization (PyBullet)](https://github.com/FerasTamer/mobile-robot-ekf-localization)
 
 A differential-drive robot in a 3D physics simulation localises itself with a 360° LiDAR and wheel
-encoders, then drives on its own estimate with the Lyapunov-based tracking controller.
+encoders, then drives on its own estimate.
 
-- **Extended Kalman Filter** with known landmarks: range-bearing updates, Mahalanobis gating and the
-  Joseph-form covariance update. The landmark centres are extracted from the raw LiDAR beams.
-- **Self-calibrating 5-state EKF** that learns the encoder scale errors online.
-- **Consistency analysis (NEES)**: the filter is checked against ground truth *and* against its own
-  claimed uncertainty.
-- **Results** (5 seeds): dead reckoning drifts more than 4 m and hits the wall, while both EKFs
-  localise to about 2 mm. During a 10 s LiDAR outage the classic EKF becomes over-confident, rejects
-  the correct measurements and stays lost (about 3 m error). The self-calibrating EKF recovers
-  (17.6 mm).
-- Interactive 3D demo, a benchmark that regenerates every figure, and 41 tests.
+- **Extended Kalman Filter** with LiDAR landmark extraction, Mahalanobis gating and Joseph-form update.
+- **Self-calibrating 5-state EKF** that learns the wheel-encoder scale errors online.
+- **Consistency analysis (NEES/ANEES)**: the filter is checked against ground truth *and* against its
+  own claimed uncertainty.
+- **Scale-error sweep (0-6 %)**: during a LiDAR outage the classic EKF's error grows from 0.1 m to
+  3.5 m and it becomes badly over-confident (ANEES up to 36 000); the self-calibrating EKF stays at
+  0.09-0.15 m with ANEES ≈ 1.5.
+- Interactive 3D demo, a benchmark that regenerates every figure, 41 tests.
 
 `Python` `PyBullet` `NumPy` `Matplotlib` `pytest`
 
+### [Autonomous Line-Following and Traffic-Aware Robot](https://github.com/FerasTamer/autonomous-line-following-traffic-aware-robot)
+
+*Graduation project (team lead, 4 students), 2024; reviewed and revised in 2026.* A low-cost robot that
+follows a line and reacts to traffic signs and obstacles.
+
+- **YOLOv8** traffic-sign recognition on a camera stream; commands go over **UDP** to an **ESP8266**,
+  which relays them to an **Arduino** that drives the motors.
+- **2026 reproduction** of the detector training on the public dataset: test mAP50 0.956,
+  mAP50-95 0.812 (clearly labelled as a reproduction, not the 2024 run).
+- **Engineering review** of the as-built system (16 findings, safety issues marked) and a **revised
+  firmware**: a priority state machine with fail-safe obstacle handling, link-loss stop, keep-alive and
+  debounced detections, with a tested Python model of the controller.
+
+`Python` `YOLOv8` `OpenCV` `Arduino` `ESP8266` `UDP` `pytest`
+
 ### [Mobile Robot Pathfinding Simulator & Path-Tracking Control](https://github.com/FerasTamer/mobile-robot-pathfinding-simulator)
 
-A differential-drive robot that plans with A\* and then tracks the smoothed path. Three tracking
-controllers are compared in a reproducible benchmark.
+A differential-drive robot that plans with A\* and tracks the smoothed path; three tracking controllers
+are compared in a reproducible benchmark.
 
-- **A\*** planning on an occupancy grid; the path is smoothed into an arc-length reference with
-  curvature and signed cross-track error.
-- **Three tracking controllers**: Pure Pursuit, Stanley (adapted to a unicycle), and the
-  **Lyapunov-based Kanayama controller**, with its stability proof derived in the README and
-  checked numerically.
-- **Benchmark** over speed, initial offset, motor lag and localisation noise. On the A\* path at
-  0.4 m/s, the Lyapunov controller tracks with 0.6 mm RMS error against 22 mm for Pure Pursuit. The
-  benchmark also shows where each controller breaks down (wheel saturation, noise amplification).
-- **Interactive Pygame GUI** with live controller switching; 146 tests, 98% core coverage.
+- **A\* planning** plus Chaikin smoothing, checked against the curvature the wheels can actually follow
+  (3 iterations is the fewest that stays under the limit at cruise speed).
+- **Pure Pursuit, Stanley and the Lyapunov-based Kanayama controller**, with the stability proof
+  derived in the README and checked numerically.
+- **Benchmark** over speed, initial offset, motor lag and localisation noise: 0.6 mm RMS error for the
+  Lyapunov controller against 22 mm for Pure Pursuit at 0.4 m/s, plus where each one breaks down.
+- Interactive Pygame GUI with live controller switching; 150 tests.
 
 `Python` `Matplotlib` `Pygame` `pytest`
 
-### [Autonomous Line-Following and Traffic-Aware Robot](https://github.com/FerasTamer/autonomous-line-following-traffic-aware-robot)
+### [3-DOF RRR Robotic Arm: Kinematics and Trajectory Planning](https://github.com/FerasTamer/3DOF-RRR-Robotic-Arm-Simulation-with-Trajectory-Planning)
 
-*Graduation project.* A low-cost robot that follows a line and reacts to traffic signs.
+Kinematics of a yaw-pitch-pitch arm tracing a closed 3D "infinity" loop.
 
-- **YOLOv8** traffic-sign recognition (traffic lights, stop and speed-limit signs) on a camera stream.
-- **Line following** with dual IR sensors and **obstacle detection** with an ultrasonic sensor.
-- Recognized signs are sent over **UDP** to an **ESP8266**, which relays them to an **Arduino** that
-  drives the motors and performs **traffic-aware speed adaptation** (stop, speed limits, traffic lights).
-- The repository contains the vision and communication code and the full graduation project report.
+- **Analytic forward and inverse kinematics** with both elbow branches, workspace check and the
+  **Jacobian** with its singularities.
+- **Path + quintic time scaling**: the arm starts and stops at rest and the loop closes exactly.
+- 2026 review of the original script: fixed an atan2 wrap that produced a false 93 rad/s velocity
+  spike, and an unused quintic profile; the original is kept for comparison. 27 tests.
 
-`Python` `YOLOv8` `OpenCV` `Arduino` `ESP8266` `UDP`
-
-### [3-DOF RRR Robotic Arm Simulation with Trajectory Planning](https://github.com/FerasTamer/3DOF-RRR-Robotic-Arm-Simulation-with-Trajectory-Planning)
-
-Simulation of a three-degree-of-freedom revolute (RRR) manipulator.
-
-- **Analytical inverse kinematics** for the RRR configuration.
-- **Quintic polynomial** trajectory planning for smooth motion.
-- **Position, velocity, acceleration and jerk** profiles.
-- **3D visualization** and animation with multiple views.
-
-`Python` `NumPy` `Matplotlib`
+`Python` `NumPy` `Matplotlib` `pytest`
 
 ### [Mobile Robot Navigation Simulation](https://github.com/FerasTamer/Mobile-Robot-Navigation-Simulation)
 
@@ -109,6 +128,14 @@ Grid-based visualization comparing classic search algorithms for robot navigatio
 
 ## Other Technical Projects
 
+### [Differential-Drive Robot in ROS](https://github.com/FerasTamer/hybrid-robot-ros)
+
+A ROS 1 (catkin) package: URDF/xacro model of a differential-drive robot, Gazebo and RViz launch files,
+teleoperation, and a Lyapunov-based waypoint controller (polar coordinates) that reads `/odom` and
+publishes `/cmd_vel`.
+
+`ROS` `Gazebo` `RViz` `URDF` `Python`
+
 ### [Neural Network Training Expert Advisor](https://github.com/FerasTamer/neural-network-expert-advisor)
 
 A **CLIPS-based expert system prototype** with a Tkinter GUI that gives rule-based recommendations
@@ -122,9 +149,9 @@ A **CLIPS-based expert system prototype** with a Tkinter GUI that gives rule-bas
 
 | Area | Skills |
 |---|---|
-| **Programming** | Python, C/C++, MATLAB |
-| **Robotics & Simulation** | Robot kinematics, inverse kinematics, differential drive, trajectory planning, pathfinding, PyBullet, URDF |
-| **Control** | Path tracking (Pure Pursuit, Stanley), Lyapunov-based nonlinear control, controller benchmarking |
+| **Programming** | Python, C/C++ (Arduino), MATLAB (university coursework) |
+| **Robotics & Simulation** | Robot kinematics and dynamics (Newton-Euler), differential drive, trajectory planning, pathfinding, ROS 1, Gazebo, RViz, PyBullet, URDF |
+| **Control** | Computed-torque and adaptive (Slotine-Li) control, path tracking (Pure Pursuit, Stanley), Lyapunov-based nonlinear control, controller benchmarking |
 | **State Estimation** | Extended Kalman Filter, sensor fusion (LiDAR + odometry), online calibration, NEES consistency testing |
 | **AI & Computer Vision** | PyTorch, YOLOv8, computer vision, deep learning |
 | **Embedded Systems** | Arduino, ESP8266, sensor integration |
