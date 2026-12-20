@@ -17,6 +17,8 @@ hardware, built and documented in Python.
 - Experience with **robot simulation, trajectory planning and motion control**: a 3-DOF arm with
   analytical inverse kinematics and quintic trajectories, and a differential-drive robot that tracks A\*
   paths with Pure Pursuit, Stanley and a Lyapunov-based controller.
+- Experience with **state estimation and sensor fusion**: a self-calibrating EKF that fuses LiDAR and
+  wheel odometry for a 3D-simulated robot, checked for statistical consistency (NEES).
 - Experience **integrating computer vision with embedded systems**: my graduation project combined YOLOv8
   traffic-sign recognition with Arduino/ESP8266 control of a line-following robot.
 - Currently working professionally in **AI automation** with Python-based systems.
@@ -29,11 +31,30 @@ hardware, built and documented in Python.
 - Motion Planning
 - Trajectory Planning
 - Control Systems
+- State Estimation and Sensor Fusion
 - Deep Reinforcement Learning for Robotics
 
 ---
 
 ## Featured Robotics Projects
+
+### [3D Mobile Robot EKF Localization (PyBullet)](https://github.com/FerasTamer/mobile-robot-ekf-localization)
+
+A differential-drive robot in a 3D physics simulation localises itself with a 360° LiDAR and wheel
+encoders, then drives on its own estimate with the Lyapunov-based tracking controller.
+
+- **Extended Kalman Filter** with known landmarks: range-bearing updates, Mahalanobis gating and the
+  Joseph-form covariance update. The landmark centres are extracted from the raw LiDAR beams.
+- **Self-calibrating 5-state EKF** that learns the encoder scale errors online.
+- **Consistency analysis (NEES)**: the filter is checked against ground truth *and* against its own
+  claimed uncertainty.
+- **Results** (5 seeds): dead reckoning drifts more than 4 m and hits the wall, while both EKFs
+  localise to about 2 mm. During a 10 s LiDAR outage the classic EKF becomes over-confident, rejects
+  the correct measurements and stays lost (about 3 m error). The self-calibrating EKF recovers
+  (17.6 mm).
+- Interactive 3D demo, a benchmark that regenerates every figure, and 41 tests.
+
+`Python` `PyBullet` `NumPy` `Matplotlib` `pytest`
 
 ### [Mobile Robot Pathfinding Simulator & Path-Tracking Control](https://github.com/FerasTamer/mobile-robot-pathfinding-simulator)
 
@@ -104,6 +125,7 @@ A **CLIPS-based expert system prototype** with a Tkinter GUI that gives rule-bas
 | **Programming** | Python, C/C++, MATLAB |
 | **Robotics & Simulation** | Robot kinematics, inverse kinematics, differential drive, trajectory planning, pathfinding, PyBullet, URDF |
 | **Control** | Path tracking (Pure Pursuit, Stanley), Lyapunov-based nonlinear control, controller benchmarking |
+| **State Estimation** | Extended Kalman Filter, sensor fusion (LiDAR + odometry), online calibration, NEES consistency testing |
 | **AI & Computer Vision** | PyTorch, YOLOv8, computer vision, deep learning |
 | **Embedded Systems** | Arduino, ESP8266, sensor integration |
 | **Tools** | Git, GitHub, Pygame, Tkinter, CLIPS |
