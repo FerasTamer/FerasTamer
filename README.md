@@ -2,9 +2,9 @@
 
 **Mechatronics Engineer | Robotics & Autonomous Systems | AI Automation Specialist**
 
-Mechatronics engineer interested in how robots perceive, plan and move. My projects cover robot
-dynamics and adaptive control, state estimation, path planning and tracking, kinematics, and the
-integration of computer vision with embedded hardware. Each one is tested, benchmarked and documented
+Mechatronics engineer interested in how robots perceive, plan and move. My projects cover ground
+robots, a robot arm and a quadcopter: dynamics and adaptive control, state estimation, path planning and
+tracking, kinematics, and the integration of computer vision with embedded hardware. Each one is tested, benchmarked and documented
 with reproducible results.
 
 📍 Lattakia, Syria · 📧 ferasaymantamer@gmail.com · [LinkedIn](https://linkedin.com/in/feras-tamer-918457400)
@@ -17,6 +17,8 @@ with reproducible results.
 - Interested in **mobile robotics and autonomous systems**, especially navigation and motion control.
 - Experience with **robot dynamics and control**: Newton-Euler dynamics validated against PyBullet,
   computed-torque and Slotine-Li adaptive control with online payload estimation.
+- Experience with **aerial robots in simulation**: quadcopter dynamics, minimum-snap trajectories and
+  geometric control on SE(3), with in-flight estimation of an unknown payload.
 - Experience with **motion planning and tracking**: A\* with curvature-checked smoothing, and Pure
   Pursuit, Stanley and Lyapunov-based tracking of a differential-drive robot; FK/IK, Jacobian and
   quintic trajectories for a 3-DOF arm.
@@ -29,6 +31,7 @@ with reproducible results.
 ## Research Interests
 
 - Mobile Robotics
+- Aerial Robotics
 - Autonomous Navigation
 - Robot Kinematics
 - Motion Planning
@@ -40,6 +43,24 @@ with reproducible results.
 ---
 
 ## Featured Robotics Projects
+
+### [Quadcopter Geometric Control](https://github.com/FerasTamer/quadcopter-geometric-control)
+
+<a href="https://github.com/FerasTamer/quadcopter-geometric-control"><img src="https://raw.githubusercontent.com/FerasTamer/quadcopter-geometric-control/main/docs/flight.gif" width="480" alt="A simulated quadcopter flies through six gates in wind and picks up a payload halfway"></a>
+
+A quadcopter simulation written from the equations up. The drone flies through six gates in wind, with a
+payload whose mass it is not told.
+
+- **Flight dynamics by hand** in NumPy, with the rigid-body motion checked against PyBullet, and a
+  **minimum-snap trajectory** timed to 80 % of the motor limits.
+- **Three controllers compared**: cascaded PID, geometric control on SE(3), and geometric control that
+  also estimates mass and wind force in flight.
+- **Precise is not the same as safe**: gains tuned for precision reach 1.3 cm error in calm air but fail
+  after a large tilt. With calmer gains (13 cm), the estimating controller passes every gate in every
+  test, up to 8 m/s wind or 0.4 kg of unknown payload, and recovers from almost upside down.
+- Benchmark that regenerates every table and figure, PyBullet demo, 116 tests.
+
+`Python` `NumPy` `SciPy` `PyBullet` `Matplotlib` `pytest`
 
 ### [Robot Arm Dynamics and Adaptive Control](https://github.com/FerasTamer/robot-arm-dynamics-control)
 
@@ -150,8 +171,8 @@ A **CLIPS-based expert system prototype** with a Tkinter GUI that gives rule-bas
 | Area | Skills |
 |---|---|
 | **Programming** | Python, C/C++ (Arduino), MATLAB (university coursework) |
-| **Robotics & Simulation** | Robot kinematics and dynamics (Newton-Euler), differential drive, trajectory planning, pathfinding, ROS 1, Gazebo, RViz, PyBullet, URDF |
-| **Control** | Computed-torque and adaptive (Slotine-Li) control, path tracking (Pure Pursuit, Stanley), Lyapunov-based nonlinear control, controller benchmarking |
+| **Robotics & Simulation** | Robot kinematics and dynamics (Newton-Euler), differential drive, quadcopters, trajectory planning (minimum snap), pathfinding, ROS 1, Gazebo, RViz, PyBullet, URDF |
+| **Control** | Computed-torque and adaptive (Slotine-Li) control, geometric control on SE(3), path tracking (Pure Pursuit, Stanley), Lyapunov-based nonlinear control, controller benchmarking |
 | **State Estimation** | Extended Kalman Filter, sensor fusion (LiDAR + odometry), online calibration, NEES consistency testing |
 | **AI & Computer Vision** | PyTorch, YOLOv8, computer vision, deep learning |
 | **Embedded Systems** | Arduino, ESP8266, sensor integration |
