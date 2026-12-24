@@ -197,4 +197,3 @@ Designing AI-driven automation and Python-based systems, and integrating them in
 |---|---|
 | Arabic | Native |
 | English | B1 |
-| Russian | Beginner |
